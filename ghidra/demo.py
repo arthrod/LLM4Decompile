@@ -3,6 +3,7 @@ import tempfile
 import os
 import subprocess
 from tqdm import tqdm,trange
+from security import safe_command
 
 OPT = ["O0", "O1", "O2", "O3"]
 timeout_duration = 10
@@ -20,8 +21,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
     for opt in [OPT[0]]:
         executable_path = os.path.join(temp_dir, f"{pid}_{opt}.o")
         cmd = f'gcc -{opt} -o {executable_path} {func_path} -lm'
-        subprocess.run(
-        cmd.split(' '),
+        safe_command.run(subprocess.run, cmd.split(' '),
         check=True,
         stdout=subprocess.DEVNULL,  # Suppress stdout
         stderr=subprocess.DEVNULL,  # Suppress stderr
@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
             "-postScript", postscript, output_path,
             "-deleteProject",  # WARNING: This will delete the project after analysis
         ]
-        result = subprocess.run(command, text=True, capture_output=True, check=True)
+        result = safe_command.run(subprocess.run, command, text=True, capture_output=True, check=True)
         with open(output_path,'r') as f:
             c_decompile = f.read()
         c_func = []

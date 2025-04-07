@@ -5,6 +5,7 @@ import os
 import multiprocessing
 import re
 import argparse
+from security import safe_command
 
 zeros_pattern = r"^0+\s"  # 0000000000000...
 OPT = ["O0", "O1", "O2", "O3"]  # Optimization states
@@ -33,8 +34,7 @@ def compile_and_write(input_file, output_file):
             )
 
             # Generate assembly code from object file using objdump
-            subprocess.run(
-                f"objdump -d {obj_output} > {asm_output}",
+            safe_command.run(subprocess.run, f"objdump -d {obj_output} > {asm_output}",
                 shell=True,  # Use shell to handle redirection
                 check=True,
             )

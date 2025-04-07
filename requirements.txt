@@ -4,3 +4,4 @@ tqdm
 text_generation
 vllm==0.4.0
 numpy==1.23.3
+security==1.3.1
