@@ -10,6 +10,7 @@ from loguru import logger
 from text_generation import AsyncClient
 from tqdm import tqdm
 from typing import List
+from security import safe_command
 
 
 class TextGenerationServer:
@@ -42,7 +43,7 @@ class TextGenerationServer:
         args.extend(["--max-batch-prefill-tokens", str(max_batch_prefill_tokens)])
 
         logger.info(" ".join(args))
-        self.launcher = subprocess.Popen(args, stdout=subprocess.DEVNULL)
+        self.launcher = safe_command.run(subprocess.Popen, args, stdout=subprocess.DEVNULL)
         logger.info("Waiting for text generation server to start...")
 
         def webserver_ready():

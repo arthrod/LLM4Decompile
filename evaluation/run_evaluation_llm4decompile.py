@@ -12,6 +12,7 @@ from tqdm import tqdm
 from server.text_generation import TextGenerationServer, TextGenerationClient
 import tempfile
 import multiprocessing
+from security import safe_command
 
 logger.add(sys.stdout, colorize=False, format="{time} {level} {message}")
 
@@ -76,7 +77,7 @@ def evaluate_func(params):
             "-lm",
         ]
         try:
-            subprocess.run(compile_command, check=True, timeout=timeout)
+            safe_command.run(subprocess.run, compile_command, check=True, timeout=timeout)
             flag_compile = 1
         except:
             return flag_compile, flag_run
@@ -84,7 +85,7 @@ def evaluate_func(params):
         # Compile the C program to an executable
         compile_command = ["gcc", c_file, "-o", executable, "-lm"]
         try:
-            subprocess.run(compile_command, check=True, timeout=timeout)
+            safe_command.run(subprocess.run, compile_command, check=True, timeout=timeout)
             flag_compile = 1
         except:
             return flag_compile, flag_run
@@ -92,8 +93,7 @@ def evaluate_func(params):
         # Run the compiled executable
         run_command = [executable]
         try:
-            process = subprocess.run(
-                run_command, capture_output=True, text=True, timeout=timeout, check=True
+            process = safe_command.run(subprocess.run, run_command, capture_output=True, text=True, timeout=timeout, check=True
             )
             flag_run = 1
         except:
