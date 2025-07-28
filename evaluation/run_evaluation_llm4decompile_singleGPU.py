@@ -47,7 +47,7 @@ def evaluate_func(c_func,c_test,c_func_decompile):
     # Compile the C program to an assembly
     compile_command = f'gcc -S {c_file_onlyfunc} -o {executable_onlyfunc} -lm'
     try:
-        subprocess.run(compile_command, shell=True, check=True)
+        subprocess.run(compile_command, shell=False, check=True)
         flag_compile = 1
     except:
         return flag_compile, flag_run
@@ -55,7 +55,7 @@ def evaluate_func(c_func,c_test,c_func_decompile):
     # Compile the C program to an executable
     compile_command = f'gcc {c_file} -o {executable} -lm'
     try:
-        subprocess.run(compile_command, shell=True, check=True)
+        subprocess.run(compile_command, shell=False, check=True)
         flag_compile = 1
     except:
         return flag_compile, flag_run
@@ -63,7 +63,7 @@ def evaluate_func(c_func,c_test,c_func_decompile):
     # Run the compiled executable
     run_command = f'./{executable}'
     try:
-        process = subprocess.run(run_command, shell=True, check=True,capture_output=True, timeout=5)
+        process = subprocess.run(run_command, shell=False, check=True,capture_output=True, timeout=5)
         flag_run = 1
     except subprocess.CalledProcessError as e:
         pass
