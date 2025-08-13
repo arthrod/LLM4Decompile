@@ -1,7 +1,6 @@
 import asyncio
 import numpy as np
 import os
-import random
 import socket
 import subprocess
 import time
@@ -10,6 +9,7 @@ from loguru import logger
 from text_generation import AsyncClient
 from tqdm import tqdm
 from typing import List
+import secrets
 
 
 class TextGenerationServer:
@@ -24,7 +24,7 @@ class TextGenerationServer:
         num_shards: int,
     ):
 
-        master_port = random.randint(10_000, 20_000)
+        master_port = secrets.SystemRandom().randint(10_000, 20_000)
         args = [
             "text-generation-launcher",
             "--model-id",
